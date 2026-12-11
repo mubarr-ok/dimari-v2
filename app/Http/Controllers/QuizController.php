@@ -17,6 +17,8 @@ class QuizController extends Controller
         $monday  = WeekHelper::thisWeekMonday();
         $modules = Module::orderBy('id')->get();
 
+        abort_if($modules->isEmpty(), 404, 'Belum ada modul yang tersedia.');
+
         $selectedId   = $request->integer('module', $modules->first()?->id);
         $activeModule = $modules->firstWhere('id', $selectedId) ?? $modules->first();
 

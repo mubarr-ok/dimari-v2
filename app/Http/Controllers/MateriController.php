@@ -30,6 +30,8 @@ class MateriController extends Controller
         $monday  = WeekHelper::thisWeekMonday();
         $modules = Module::orderBy('id')->get();
 
+        abort_if($modules->isEmpty(), 404, 'Belum ada modul yang tersedia.');
+
         $doneIds = ModuleCompletion::where('user_id', $userId)
             ->whereDate('week_start', $monday)
             ->pluck('module_id')

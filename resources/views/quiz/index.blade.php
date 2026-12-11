@@ -350,7 +350,7 @@ function doSubmit() {
             'Content-Type': 'application/json',
             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
         },
-        body: JSON.stringify({ module_id: moduleId, answers: answers, total_questions: total })
+        body: JSON.stringify({ module_id: moduleId, answers: answers })
     })
     .then(r => r.json())
     .then(data => {

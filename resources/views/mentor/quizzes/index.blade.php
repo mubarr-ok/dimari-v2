@@ -20,7 +20,7 @@
     {{-- Action Bar --}}
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
         <span class="text-muted">{{ $questions->count() }} soal ditemukan</span>
-        <a href="{{ route('admin.quizzes.create') }}" class="btn-primary">
+        <a href="{{ route('mentor.quizzes.create') }}" class="btn-primary">
             ✚ Tambah Soal
         </a>
     </div>
@@ -62,12 +62,12 @@
                         </td>
                         <td>
                             <div class="action-cell">
-                                <a href="{{ route('admin.quizzes.show', $q->id) }}"
+                                <a href="{{ route('mentor.quizzes.show', $q->id) }}"
                                    class="btn-edit">👁 Lihat</a>
-                                <a href="{{ route('admin.quizzes.edit', $q->id) }}"
+                                <a href="{{ route('mentor.quizzes.edit', $q->id) }}"
                                    class="btn-edit">✏️ Edit</a>
                                 <form method="POST"
-                                      action="{{ route('admin.quizzes.destroy', $q->id) }}"
+                                      action="{{ route('mentor.quizzes.destroy', $q->id) }}"
                                       onsubmit="return confirm('Hapus soal ini?')"
                                       style="display:inline;">
                                     @csrf
@@ -81,7 +81,7 @@
                     <tr>
                         <td colspan="6">
                             <div class="empty-state">
-                                Belum ada soal quiz. <a href="{{ route('admin.quizzes.create') }}">Tambah sekarang</a>.
+                                Belum ada soal quiz. <a href="{{ route('mentor.quizzes.create') }}">Tambah sekarang</a>.
                             </div>
                         </td>
                     </tr>

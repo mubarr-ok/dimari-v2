@@ -7,6 +7,7 @@ use App\Models\Module;
 use App\Models\Question;
 use App\Models\Option;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class QuizManagementController extends Controller
 {
@@ -32,9 +33,10 @@ class QuizManagementController extends Controller
             'module_id' => 'required|exists:modules,id',
             'question_text' => 'required|string',
             'options' => 'required|array|min:2',
-            'options.*' => 'required|string',
-            'correct_option' => 'required|integer',
+            'options.*' => 'required|string|max:500',
+            'correct_option' => 'required|integer|min:0',
         ]);
+        $this->ensureCorrectOptionExists($validated);
         $question = Question::create([
             'module_id'    => $validated['module_id'],
             'question_text'=> $validated['question_text'],
@@ -78,9 +80,10 @@ class QuizManagementController extends Controller
             'module_id' => 'required|exists:modules,id',
             'question_text' => 'required|string',
             'options' => 'required|array|min:2',
-            'options.*' => 'required|string',
-            'correct_option' => 'required|integer',
+            'options.*' => 'required|string|max:500',
+            'correct_option' => 'required|integer|min:0',
         ]);
+        $this->ensureCorrectOptionExists($validated);
         $quiz->update([
             'module_id' => $validated['module_id'],
             'question_text' => $validated['question_text'],
@@ -108,5 +111,14 @@ class QuizManagementController extends Controller
         return redirect()
             ->route('admin.quizzes.index')
             ->with('success', 'Quiz berhasil dihapus.');
+    }
+
+    private function ensureCorrectOptionExists(array $validated): void
+    {
+        if (!array_key_exists($validated['correct_option'], $validated['options'])) {
+            throw ValidationException::withMessages([
+                'correct_option' => 'Pilih salah satu opsi sebagai jawaban yang benar.',
+            ]);
+        }
     }
 }

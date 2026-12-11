@@ -59,12 +59,12 @@
 
         {{-- Actions --}}
         <div class="form-actions" style="margin-top:1.75rem;">
-            <a href="{{ route('admin.quizzes.edit', $question->id) }}" class="btn-primary">
+            <a href="{{ route('mentor.quizzes.edit', $question->id) }}" class="btn-primary">
                 ✏️ Edit Soal
             </a>
-            <a href="{{ route('admin.quizzes.index') }}" class="btn-cancel-link">← Kembali</a>
+            <a href="{{ route('mentor.quizzes.index') }}" class="btn-cancel-link">← Kembali</a>
             <form method="POST"
-                  action="{{ route('admin.quizzes.destroy', $question->id) }}"
+                  action="{{ route('mentor.quizzes.destroy', $question->id) }}"
                   onsubmit="return confirm('Hapus soal ini secara permanen?')"
                   style="margin-left:auto;">
                 @csrf

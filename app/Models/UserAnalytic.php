@@ -5,13 +5,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class UserAnalytic extends Model
 {
+    public $timestamps = false;
+
     protected $fillable = [
-        'user_id', 'last_login', 'total_learning_time',
-        'page_visits', 'last_accessed_module',
+        'user_id', 'last_accessed_at', 'total_learning_time',
+        'page_visits', 'last_module_id',
     ];
 
     protected $casts = [
-        'last_login' => 'datetime',
+        'last_accessed_at' => 'datetime',
     ];
 
     public function user()

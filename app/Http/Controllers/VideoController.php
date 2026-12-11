@@ -14,6 +14,8 @@ class VideoController extends Controller
         // dan tampilkan placeholder di view.
         $modules = Module::orderBy('id')->get();
 
+        abort_if($modules->isEmpty(), 404, 'Belum ada modul yang tersedia.');
+
         // Filter modul yang punya video (jika kolom video_url sudah ada di DB)
         // Hapus baris di bawah jika kolom belum ada, gunakan $modules langsung.
         $videoModules = $modules->filter(fn($m) => !empty($m->video_url ?? null));

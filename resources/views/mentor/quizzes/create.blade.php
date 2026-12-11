@@ -10,7 +10,7 @@
     </div>
 
     <div class="mentor-section">
-        <form method="POST" action="{{ route('admin.quizzes.store') }}">
+        <form method="POST" action="{{ route('mentor.quizzes.store') }}">
             @include('admin.quizzes.partials.form')
         </form>
     </div>

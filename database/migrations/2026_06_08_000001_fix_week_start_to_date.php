@@ -9,6 +9,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (DB::getDriverName() !== 'mysql') {
+            return;
+        }
+
         // Convert week_start ke DATE agar konsisten saat perbandingan
         // module_completions
         if (Schema::hasColumn('module_completions', 'week_start')) {
@@ -23,6 +27,10 @@ return new class extends Migration
 
     public function down(): void
     {
+        if (DB::getDriverName() !== 'mysql') {
+            return;
+        }
+
         DB::statement('ALTER TABLE module_completions MODIFY week_start DATETIME NOT NULL');
         DB::statement('ALTER TABLE quiz_results MODIFY week_start DATETIME NOT NULL');
     }

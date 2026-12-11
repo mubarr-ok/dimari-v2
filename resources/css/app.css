@@ -88,7 +88,7 @@ strong { color: var(--primary); }
 .brand-di { color: var(--primary); text-shadow: var(--glow-primary); }
 .brand-mari { color: var(--secondary); text-shadow: var(--glow-secondary); }
 
-.nav-links { ustify-self: center;
+.nav-links { justify-self: center;
     display: flex;
     gap: 0.75rem; }
 .nav-link {

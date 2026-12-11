@@ -31,9 +31,9 @@ class ContentRenderer
             return '<p class="text-muted">Konten modul belum tersedia.</p>';
         }
 
-        // Kalau sudah HTML (data lama sebelum migrasi), render langsung
+        // Ubah konten HTML lama menjadi teks sebelum dirender agar markup tidak dieksekusi.
         if (preg_match('/<(h[2-4]|p|ul|ol|li|strong|em|blockquote)\b/i', $raw)) {
-            return $raw;
+            $raw = self::toPlain($raw);
         }
 
         $lines      = explode("\n", $raw);

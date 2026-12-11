@@ -121,7 +121,9 @@
         @else
         {{-- Sudah selesai --}}
         @php
-            $nextId     = $activeModule->id < count($modules) ? $activeModule->id + 1 : null;
+            $currentIndex = $modules->search(fn($module) => (int) $module->id === (int) $activeModule->id);
+            $nextModule   = $modules->values()->get($currentIndex + 1);
+            $nextId       = $nextModule?->id;
             $hasNextBtn = $nextId && !in_array($nextId, $doneIds);
             $quizUrl    = route('quiz', ['module' => $activeModule->id]);
         @endphp

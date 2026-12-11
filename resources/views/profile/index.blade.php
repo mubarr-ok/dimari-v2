@@ -153,14 +153,14 @@
                         </div>
                         <div class="form-actions">
                             <button type="submit" class="btn-primary">📤 Upload Avatar</button>
-                            @if($user->is_using_custom_avatar)
-                                <form method="POST" action="{{ route('profile.avatar.reset') }}" style="display:inline">
-                                    @csrf
-                                    <button type="submit" class="btn-cancel">🔄 Reset ke Default</button>
-                                </form>
-                            @endif
                         </div>
                     </form>
+                    @if($user->is_using_custom_avatar)
+                        <form method="POST" action="{{ route('profile.avatar.reset') }}" style="display:inline">
+                            @csrf
+                            <button type="submit" class="btn-cancel">🔄 Reset ke Default</button>
+                        </form>
+                    @endif
                 </div>
             </div>
         </div>

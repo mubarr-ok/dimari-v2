@@ -21,6 +21,7 @@ use App\Http\Controllers\Mentor\ModuleController as MentorModuleActionController
 use App\Http\Controllers\Mentor\QuizManagementController as MentorQuizController;
 
 Route::get('/', fn() => redirect()->route('login'));
+Route::get('/video', [VideoController::class, 'index'])->middleware(['auth', 'role:user'])->name('video');
 
 // ── User (Student) routes ─────────────────────────────────────
 Route::middleware(['auth', 'role:user'])->group(function () {
@@ -59,6 +60,10 @@ Route::middleware(['auth', 'role:mentor'])
     ->name('mentor.')
     ->group(function () {
         Route::get('/', [MentorDashboardController::class, 'index'])->name('index');
+        Route::get('/quizzes', [MentorQuizController::class, 'index'])->name('quizzes.index');
+        Route::get('/quizzes/create', [MentorQuizController::class, 'create'])->name('quizzes.create');
+        Route::get('/quizzes/{quiz}', [MentorQuizController::class, 'show'])->name('quizzes.show');
+        Route::get('/quizzes/{quiz}/edit', [MentorQuizController::class, 'edit'])->name('quizzes.edit');
 
         // CRUD Soal
         Route::post('/quizzes', [MentorQuizController::class, 'store'])->name('quizzes.store');
@@ -92,9 +97,8 @@ Route::middleware(['auth'])->group(function () {
 
 // ── API / Analytics ───────────────────────────────────────────
 Route::middleware('auth')->prefix('api')->group(function () {
-    Route::post('/track/interaction', [AnalyticsController::class, 'trackInteraction']);
-    Route::post('/track/page', [AnalyticsController::class, 'trackPageVisit']);
-    Route::post('/learning-time', [AnalyticsController::class, 'updateLearningTime']);
+    Route::post('/track/page', [AnalyticsController::class, 'trackPageVisit'])->name('analytics.page');
+    Route::post('/learning-time', [AnalyticsController::class, 'updateLearningTime'])->name('analytics.learning-time');
 });
 
 require __DIR__.'/auth.php';

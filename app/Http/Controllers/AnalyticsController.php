@@ -7,22 +7,12 @@ use Illuminate\Http\Request;
 class AnalyticsController extends Controller
 {
     // Pengganti api/track_interaction.php
-    public function trackInteraction(Request $request)
-    {
-        $analytic = UserAnalytic::firstOrCreate(
-            ['user_id' => auth()->id()]
-        );
-        $analytic->increment('page_visits');
-        return response()->json(['success' => true]);
-    }
-
     // Pengganti api/track_page_visit.php
     public function trackPageVisit(Request $request)
     {
-        UserAnalytic::updateOrCreate(
-            ['user_id' => auth()->id()],
-            ['last_login' => now()]
-        );
+        $analytic = UserAnalytic::firstOrCreate(['user_id' => auth()->id()]);
+        $analytic->forceFill(['last_accessed_at' => now()])->save();
+        $analytic->increment('page_visits');
         return response()->json(['success' => true]);
     }
 
@@ -30,7 +20,7 @@ class AnalyticsController extends Controller
     public function updateLearningTime(Request $request)
     {
         $validated = $request->validate([
-            'seconds' => 'required|integer|min:1',
+            'seconds' => 'required|integer|min:1|max:60',
         ]);
 
         $analytic = UserAnalytic::firstOrCreate(

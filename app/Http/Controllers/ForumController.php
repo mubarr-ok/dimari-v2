@@ -16,7 +16,10 @@ class ForumController extends Controller
     public function index(Request $request)
     {
         // Multiple filter: ?cats[]=SEO&cats[]=Content
-        $activeCats = $request->input('cats', []);
+        $activeCats = $request->validate([
+            'cats' => 'sometimes|array',
+            'cats.*' => 'string|in:' . implode(',', self::CATEGORIES),
+        ])['cats'] ?? [];
         // Jika tidak ada filter → tampilkan semua
         $query = DiscussionForum::with(['author', 'replies.user'])
             ->orderByDesc('created_at');

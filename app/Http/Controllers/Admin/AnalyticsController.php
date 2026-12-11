@@ -21,7 +21,7 @@ class AnalyticsController extends Controller
 
         // Data analytics user
         $analytics = UserAnalytic::with('user')
-            ->latest()
+            ->orderByDesc('last_accessed_at')
             ->get();
 
         return view(

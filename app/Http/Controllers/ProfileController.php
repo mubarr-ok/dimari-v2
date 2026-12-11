@@ -110,9 +110,9 @@ class ProfileController extends Controller
         return Redirect::route('profile')->with('status', 'profile-updated');
     }
 
-    public function edit(Request $request): View
+    public function edit(Request $request): RedirectResponse
     {
-        return view('profile.edit', ['user' => $request->user()]);
+        return Redirect::route('profile');
     }
 
     public function destroy(Request $request): RedirectResponse

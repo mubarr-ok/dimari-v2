@@ -13,6 +13,16 @@
         required>
 </div>
 
+@if($errors->any())
+    <div class="alert alert-error">
+        <ul>
+            @foreach($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
 <div class="form-group">
     <label>Nama Lengkap</label>
     <input
@@ -48,6 +58,8 @@
 
     @isset($user)
         <small>Kosongkan jika tidak diubah</small>
+    @else
+        <small>Minimal 8 karakter</small>
     @endisset
 </div>
 

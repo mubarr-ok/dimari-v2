@@ -48,10 +48,16 @@ class QuizController extends Controller
             $sessionQIds = session($sessionKey, []);
 
             if (!empty($sessionQIds)) {
-                $reviewQuestions = Question::whereIn('id', $sessionQIds)->with('options')->get();
+                $reviewQuestions = Question::where('module_id', $activeModule->id)
+                    ->whereIn('id', $sessionQIds)
+                    ->with('options')
+                    ->get();
             } elseif (!empty($savedAnswers)) {
                 // Fallback: ambil dari answered questions
-                $reviewQuestions = Question::whereIn('id', array_keys($savedAnswers))->with('options')->get();
+                $reviewQuestions = Question::where('module_id', $activeModule->id)
+                    ->whereIn('id', array_keys($savedAnswers))
+                    ->with('options')
+                    ->get();
             }
         }
 
@@ -87,12 +93,21 @@ class QuizController extends Controller
     {
         $validated = $request->validate([
             'module_id'     => 'required|exists:modules,id',
-            'answers'       => 'required|array',
-            'total_questions'=> 'nullable|integer|min:1',
+            'answers'       => 'present|array',
+            'answers.*'     => 'required|integer',
         ]);
 
         $userId = auth()->id();
         $monday = WeekHelper::thisWeekMonday();
+
+        $hasCompleted = ModuleCompletion::where('user_id', $userId)
+            ->where('module_id', $validated['module_id'])
+            ->whereDate('week_start', $monday)
+            ->exists();
+
+        if (!$hasCompleted) {
+            return response()->json(['success' => false, 'message' => 'Selesaikan materi modul sebelum mengerjakan quiz.'], 403);
+        }
 
         $existing = QuizResult::where('user_id', $userId)
             ->where('module_id', $validated['module_id'])
@@ -106,19 +121,30 @@ class QuizController extends Controller
             ]);
         }
 
-        $answers       = $validated['answers'];
-        $totalSoal     = $validated['total_questions'] ?? 10; // selalu /10 (atau jumlah soal yang di-load)
-        $correct       = 0;
+        $answers = $validated['answers'];
+        $sessionKey = "quiz_{$userId}_{$validated['module_id']}";
+        $sessionQuestions = session($sessionKey, []);
+        $questionIds = array_map('intval', array_column($sessionQuestions, 'id'));
 
-        foreach ($answers as $questionId => $optionId) {
-            $isCorrect = Option::where('id', $optionId)
-                ->where('question_id', $questionId)
-                ->where('is_correct', 1)
-                ->exists();
-            if ($isCorrect) $correct++;
+        if (!$questionIds || array_diff(array_map('intval', array_keys($answers)), $questionIds)) {
+            return response()->json(['success' => false, 'message' => 'Sesi quiz tidak valid. Muat ulang halaman quiz.'], 422);
         }
 
-        // Penilaian SELALU dibagi totalSoal (10), bukan jumlah yang terjawab
+        $options = Option::whereIn('question_id', $questionIds)->get()->keyBy('id');
+        $correct = 0;
+
+        foreach ($answers as $questionId => $optionId) {
+            $option = $options->get((int) $optionId);
+            if (!$option || (int) $option->question_id !== (int) $questionId) {
+                return response()->json(['success' => false, 'message' => 'Jawaban quiz tidak valid.'], 422);
+            }
+
+            if ($option->is_correct) {
+                $correct++;
+            }
+        }
+
+        $totalSoal = count($questionIds);
         $score = round(($correct / $totalSoal) * 100);
 
         // Simpan juga soal IDs di session untuk review nanti
@@ -127,7 +153,6 @@ class QuizController extends Controller
         session([$sessionQKey => $qIds]);
 
         // Load semua soal yang di-session agar review bisa tampil semua
-        $sessionKey = "quiz_{$userId}_{$validated['module_id']}";
         if (session()->has($sessionKey)) {
             $allQIds = array_column(session($sessionKey), 'id');
             session([$sessionQKey => $allQIds]);

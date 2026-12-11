@@ -95,7 +95,7 @@
     <button type="submit" class="btn-primary">
         {{ isset($question) ? '💾 Simpan Perubahan' : '✚ Tambah Soal' }}
     </button>
-    <a href="{{ route('admin.quizzes.index') }}" class="btn-cancel-link">Batal</a>
+    <a href="{{ route('mentor.quizzes.index') }}" class="btn-cancel-link">Batal</a>
 </div>
 
 @push('scripts')

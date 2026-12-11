@@ -25,6 +25,7 @@ if ($r->score < 50) $dist['0-49']++;
             <div class="admin-header">
                 <h1 class="page-title">⚙️ Admin Panel</h1>
                 <p class="page-sub">Kelola seluruh data platform DIMARI</p>
+                <a href="{{ route('admin.analytics') }}" class="btn-secondary">Lihat analytics</a>
             </div>
 
             {{-- Stats --}}

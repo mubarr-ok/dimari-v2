@@ -5,7 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'DIMARI') — DIMARI</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @php
+        $analyticsConfig = [
+            'enabled' => auth()->check(),
+            'pageUrl' => route('analytics.page'),
+            'learningTimeUrl' => route('analytics.learning-time'),
+            'csrfToken' => csrf_token(),
+        ];
+    @endphp
+    <script>window.DIMARI_ANALYTICS_CONFIG = @json($analyticsConfig);</script>
+    @vite([
+        'resources/css/app.css',
+        'resources/css/forum.css',
+        'resources/css/achievements.css',
+        'resources/css/mobile-optimizations.css',
+        'resources/js/app.js',
+    ])
 
     <style>
     /* Confirm modal - dimari native */
@@ -30,9 +45,6 @@
     .ach-name { font-size:.8rem; font-weight:600; color:var(--text-light,#e5e7eb); margin-bottom:.3rem; }
     .ach-date { font-size:.7rem; color:var(--text-muted); }
     </style>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/achievements.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/mobile-optimizations.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body class="dimari-body">
@@ -112,7 +124,6 @@
     </div>
 </div>
 
-<script src="{{ asset('js/dimari.js') }}"></script>
 <script>
 // ── GLOBAL DIMARI CONFIRM (mengganti browser confirm()) ────────
 let _dimariPendingForm = null;
@@ -152,7 +163,6 @@ document.addEventListener('keydown', e => {
     if (e.key === 'Escape') cancelDimariConfirm();
 });
 </script>
-<script src="{{ asset('js/analytics-tracker.js') }}"></script>
 @stack('scripts')
 </body>
 </html>

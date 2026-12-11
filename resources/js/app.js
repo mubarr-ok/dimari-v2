@@ -1,5 +1,6 @@
 import './bootstrap';
 import './dimari';
+import './analytics-tracker';
 
 import Alpine from 'alpinejs';
 

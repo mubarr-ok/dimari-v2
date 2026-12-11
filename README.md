@@ -10,7 +10,7 @@ Belajar lewat modul, ukur pemahaman dengan kuis mingguan, dan diskusikan materi 
 ![Laravel 10](https://img.shields.io/badge/Laravel-10-FF2D20?logo=laravel&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-database-4479A1?logo=mysql&logoColor=white)
 
-[Fitur](#fitur) · [Mulai](#mulai) · [Akun demo](#akun-demo) · [Struktur proyek](#struktur-proyek)
+[Fitur](#fitur) · [Desain UI](#desain-ui) · [Mulai](#mulai) · [Akun demo](#akun-demo) · [Struktur proyek](#struktur-proyek)
 
 </div>
 
@@ -25,6 +25,35 @@ Belajar lewat modul, ukur pemahaman dengan kuis mingguan, dan diskusikan materi 
 | Diskusi | Forum topik dan balasan antar pengguna |
 | Progres | Profil, avatar, pencatatan aktivitas, dan leaderboard |
 | Pengelolaan | Panel admin untuk pengguna dan konten; panel mentor untuk materi dan soal |
+
+## Desain UI
+
+DIMARI memakai tampilan gelap bernuansa digital. Ungu dan sian memberi aksen utama, sementara magenta menandai elemen penting. Navigasi dan isi halaman berubah sesuai peran pengguna.
+
+### Sistem visual
+
+| Elemen | Pilihan desain |
+| --- | --- |
+| Latar | Navy gelap `#0a0a15`, dengan panel bertingkat `#0f0f20` dan `#13132a` |
+| Aksen | Ungu `#cc00ff`, sian `#00ccff`, dan magenta `#ff00aa` |
+| Teks | Putih lembut `#e0e0f0`; teks sekunder `#7878aa` |
+| Judul | Orbitron untuk memberi karakter tegas pada judul dan angka utama |
+| Isi | Rajdhani untuk teks, label, dan navigasi |
+| Data | Space Mono untuk skor, nomor modul, dan nilai ringkas |
+| Bentuk | Panel dengan sudut 12 px; kontrol kecil memakai sudut 8 px |
+
+### Pola halaman
+
+| Halaman | Susunan UI |
+| --- | --- |
+| Dashboard | Ringkasan progres, daftar modul, dan leaderboard |
+| Materi | Navigasi modul di sisi halaman dan area baca; kolom bertumpuk di layar kecil |
+| Kuis | Pemilih modul, indikator soal dan nyawa, lalu hasil atau ulasan jawaban |
+| Forum | Form topik, filter kategori, dan daftar diskusi dengan utas balasan |
+| Admin dan mentor | Navigasi panel, ringkasan data, tabel pengelolaan, dan formulir |
+| Profil | Informasi akun, statistik belajar, pilihan avatar, dan pengaturan kata sandi |
+
+CSS responsif menata ulang navigasi, tabel, form, dan kolom halaman pada lebar 768 px dan 480 px.
 
 ## Mulai
 
